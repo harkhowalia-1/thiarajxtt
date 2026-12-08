@@ -1,0 +1,235 @@
+/* Palette: swap these to make it yours */
+:root {
+  --bg: #000;
+  --text: #fffbe3;      /* warm off-white */
+  --accent: #ffa556;    /* the one hot color */
+  --muted: #6e6d65;
+  --platinum: #bcb8ea;
+  --gold: #e7c500;
+  --line: #5f5f5f;
+  --serif-display: "Instrument Serif", serif;
+  --serif-body: "Newsreader", serif;
+  --sans: "DM Sans", sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font: 300 1.1rem/1.6 var(--serif-body); }
+a { color: inherit; text-decoration: none; }
+::selection { background: #c11c84; color: #fff; }
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #2a2a2a; }
+::-webkit-scrollbar-thumb { background: #fff9d5; border-radius: 6px; }
+
+/* Preloader */
+.preloader { position: fixed; inset: 0; z-index: 1000; background: #000; display: grid; place-content: center; justify-items: center; gap: 1rem; transition: opacity .6s .3s; }
+.preloader.done { opacity: 0; pointer-events: none; }
+.preloader-logo { width: min(420px, 80vw); mix-blend-mode: screen; }
+.spinner { width: 28px; height: 28px; border: 2px solid #333; border-top-color: var(--text); border-radius: 50%; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Nav: fixed, blurred, fades from black */
+.nav { position: fixed; inset: 0 0 auto; z-index: 100; display: flex; justify-content: center; align-items: center; gap: 2rem; height: 4rem;
+  background: linear-gradient(#000 30%, transparent); backdrop-filter: blur(5px); font-family: var(--sans); }
+.nav-brand img { height: 30px; display: block; }
+/* at the top of the page the big chrome logo is the brand; the nav logo appears as it docks (scrub.js).
+   It sits in the corner, so the links stay centred whether it is showing or not. */
+.nav-brand { position: absolute; left: 2rem; top: 50%; transform: translateY(-50%); opacity: 0; pointer-events: none; }
+.nav-brand.shown { pointer-events: auto; }
+.nav-links { display: flex; align-items: center; }
+.nav-links a { color: var(--muted); padding: 14px 15px; transition: color .2s, transform .2s; }
+.nav-links a:hover { transform: scale(1.15); }
+.nav-links a.active { color: var(--accent); }
+.nav-divider { width: 1px; height: 14px; background: #333; }
+
+/* Scroll-scrubbed scenes */
+.scene { height: var(--scene-h, 400vh); position: relative; }
+.stage { position: sticky; top: 0; height: 100vh; overflow: hidden; display: grid; place-items: center; }
+/* pinned to the stage, so it always takes the stage's size (as a grid item it kept its old shape on resize) */
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* The big chrome logo: fixed above everything (the nav included) so it can fly up into the nav as you scroll.
+   scrub.js moves and shrinks it; at the end the flat nav logo takes over. */
+.hero-logo { position: fixed; z-index: 101; top: 5.5rem; left: 0; right: 0; margin: 0 auto; width: min(46rem, 80vw);
+  aspect-ratio: 1920 / 800; pointer-events: none; transform-origin: 50% 50%; will-change: transform, opacity; }
+.hero-logo img { width: 100%; height: 100%; display: block; mix-blend-mode: screen; transition: opacity .5s; } /* chrome on black: screen blend hides the black */
+.hero-logo canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .6s; }
+.hero-logo.is-3d canvas { opacity: 1; }
+.hero-logo.is-3d img { opacity: 0; }
+
+/* the opening lines sit low, under the room, clear of the logo and the labels */
+.intro { position: absolute; bottom: 15%; left: 0; right: 0; padding: 0 1.5rem; text-align: center; pointer-events: none;
+  text-shadow: 0 1px 18px rgba(0, 0, 0, .9); }
+.intro-kicker { font: 500 .7rem var(--sans); letter-spacing: .32em; text-transform: uppercase; color: var(--accent); margin-bottom: .5rem; }
+.intro-line { font: 400 clamp(1.35rem, 2.4vw, 2rem)/1.2 var(--serif-display); }
+
+/* Hotspots: small channel labels like the scribble strip on a console: an amber LED, a short lead,
+   then a dark strip with the channel number and name. Always readable, no hover needed. */
+.hotspots { position: absolute; inset: 0; transition: opacity .3s; }
+.hotspots.hidden { opacity: 0; pointer-events: none; }
+.hotspot { position: absolute; display: flex; align-items: center; transform: translate(-5px, -50%);
+  font: 500 .7rem var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--text); }
+.hotspot.flip { flex-direction: row-reverse; transform: translate(calc(-100% + 5px), -50%); }
+.hotspot i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--accent);
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, .55), 0 0 10px 2px rgba(255, 165, 86, .65); animation: led 2.6s ease-in-out infinite; }
+.hotspot::before { content: ""; order: 1; width: 14px; height: 1px; background: rgba(255, 251, 227, .45); }
+.hotspot span { order: 2; display: flex; gap: .55em; align-items: baseline; padding: .42em .75em .4em; border-radius: 3px;
+  background: rgba(8, 8, 8, .72); border: 1px solid rgba(255, 251, 227, .16); backdrop-filter: blur(6px);
+  white-space: nowrap; transition: border-color .2s, transform .2s, background .2s; }
+.hotspot b { font-weight: 500; color: var(--accent); }
+.hotspot:nth-child(2) i { animation-delay: -.65s; } .hotspot:nth-child(3) i { animation-delay: -1.3s; } .hotspot:nth-child(4) i { animation-delay: -1.95s; }
+.hotspot:hover span, .hotspot:focus-visible span { border-color: var(--accent); background: rgba(8, 8, 8, .88); transform: translateX(2px); }
+.hotspot.flip:hover span, .hotspot.flip:focus-visible span { transform: translateX(-2px); }
+.hotspot:hover i, .hotspot:focus-visible i { animation: none; box-shadow: 0 0 0 2px rgba(0, 0, 0, .55), 0 0 16px 4px rgba(255, 165, 86, .9); }
+.hotspot:focus-visible { outline: none; }
+@keyframes led { 50% { box-shadow: 0 0 0 2px rgba(0, 0, 0, .55), 0 0 4px 1px rgba(255, 165, 86, .3); opacity: .7; } }
+
+/* scroll cue: a word and a thin line with a light running down it */
+.scroll-hint { position: fixed; bottom: 4.5%; left: 0; right: 0; z-index: 50; display: grid; justify-items: center; gap: .6rem;
+  pointer-events: none; transition: opacity .4s; font: 400 .66rem var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--muted); }
+.scroll-hint i { width: 1px; height: 34px; background: linear-gradient(var(--text), var(--text)) 0 -34px / 1px 14px no-repeat, rgba(255, 251, 227, .15);
+  animation: cue 2s cubic-bezier(.6, 0, .4, 1) infinite; }
+@keyframes cue { to { background-position: 0 34px, 0 0; } }
+.scroll-hint.hidden { opacity: 0; }
+
+/* Content sections */
+.content { position: relative; width: min(85%, 1100px); margin: 0 auto; padding: 6rem 0; }
+.section-label { font-style: italic; margin-bottom: 1rem; }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: center; }
+.photo { min-height: 520px; border-radius: 20px; background: #222 center / cover; }
+h2 { font: 400 clamp(2.2rem, 4vw, 3.3rem)/1.05 var(--serif-display); text-transform: uppercase; margin-bottom: 1.2rem; }
+h2 em { font-style: normal; color: var(--accent); }
+p + p { margin-top: 1rem; }
+
+/* Cards (plaques + Spotify) */
+.card { display: flex; gap: .75rem; align-items: center; min-height: 4rem; padding: .75rem; border: 1px solid var(--line); border-radius: 15px;
+  font-family: var(--sans); transition: transform .2s; }
+.card:hover { transform: scale(1.05); }
+.card div { display: flex; flex-direction: column; line-height: 1.2; }
+.card small { font-size: .7rem; opacity: .8; }
+.card strong { font-weight: 500; font-size: .95rem; }
+.spotify { margin-top: 2rem; width: 20rem; background: radial-gradient(circle at 60% 100%, #373737, #000); }
+.spotify img { width: 44px; height: 44px; border-radius: 6px; object-fit: cover; background: #333; }
+/* 2026 on Spotify (Wrapped highlights) */
+.wrapped { margin-top: 4.5rem; padding-top: 2.5rem; border-top: 1px solid #2a2a2a; display: grid; grid-template-columns: 1.4fr 1fr; gap: 1.5rem 3rem; align-items: center; font-family: var(--sans); }
+.wrapped h3 { grid-column: 1 / -1; font: 400 1rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.wrapped-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.8rem 2rem; }
+.wrapped-stats div { display: flex; flex-direction: column-reverse; gap: .2rem; }
+.wrapped-stats dd { margin: 0; font: 400 clamp(2.6rem, 5vw, 4rem)/1 var(--serif-display); color: var(--text); font-variant-numeric: tabular-nums; }
+.wrapped-stats dt { font-size: .8rem; color: var(--muted); }
+.wrapped-track { display: flex; gap: 1.1rem; align-items: center; padding: 1rem; border: 1px solid var(--line); border-radius: 18px;
+  background: radial-gradient(circle at 20% 0%, #2b2b20, #000 70%); transition: transform .2s, border-color .2s; }
+.wrapped-track:hover, .wrapped-track:focus-visible { transform: scale(1.03); border-color: var(--accent); }
+.wrapped-track img { width: 112px; height: 112px; border-radius: 10px; object-fit: cover; flex: none; }
+.wrapped-track strong { display: block; font-weight: 500; margin-bottom: .45rem; }
+.wrapped-track p { font-size: .85rem; line-height: 1.35; opacity: .85; }
+.wrapped-track p + p { margin-top: .35rem; }
+.wrapped-track span { color: var(--accent); font-weight: 600; margin-right: .3rem; }
+.wrapped-source { grid-column: 1 / -1; font-size: .7rem; color: var(--muted); }
+/* Credits: the plaque wall */
+.credits-intro { max-width: 40rem; }
+.plaque-wall { list-style: none; padding: 0; margin-top: 3rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.5rem 2.5rem; }
+.plaque-card { display: grid; gap: 1.1rem; justify-items: center; font-family: var(--sans); outline: none; }
+.plaque-card.platinum { --c: var(--platinum); }
+.plaque-card.gold { --c: var(--gold); }
+/* the plaque itself: tilts toward the pointer (plaques.js sets --rx / --ry / --gx / --gy) */
+.plaque-tilt { position: relative; display: block; width: 100%; perspective: 900px; transform-style: preserve-3d;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--s, 1));
+  transition: transform .5s cubic-bezier(.2, .8, .2, 1); will-change: transform; }
+.plaque-card.is-tilting .plaque-tilt { transition-duration: .12s; }
+.plaque-tilt img { display: block; width: 100%; height: auto;
+  filter: drop-shadow(0 28px 30px rgba(0, 0, 0, .75)) drop-shadow(0 4px 6px rgba(0, 0, 0, .6)); }
+/* glass: a soft sheen plus a highlight that follows the pointer */
+.plaque-glare { position: absolute; inset: 3.5% 4.5%; pointer-events: none; mix-blend-mode: screen; opacity: .55;
+  background:
+    radial-gradient(circle at var(--gx, 30%) var(--gy, 0%), rgba(255, 255, 255, .45), transparent 38%),
+    linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .10) 42%, transparent 52%);
+  transition: opacity .4s; }
+.plaque-card:hover .plaque-glare, .plaque-card:focus-visible .plaque-glare { opacity: .9; }
+.plaque-card:focus-visible .plaque-tilt { --s: 1.03; }
+.plaque-card:focus-visible .plaque-meta strong { text-decoration: underline; text-underline-offset: 4px; }
+.plaque-meta { display: grid; justify-items: center; line-height: 1.25; text-align: center; }
+.plaque-meta small { font-size: .72rem; opacity: .75; }
+.plaque-meta small:first-child { color: var(--c); opacity: 1; letter-spacing: .14em; text-transform: uppercase; }
+.plaque-meta strong { font-weight: 500; font-size: 1.05rem; }
+
+/* Plaque viewer: the live 3D model, with the certification details */
+.plaque-viewer { width: min(1100px, 94vw); height: min(720px, 90vh); max-width: none; max-height: none; margin: auto; padding: 0;
+  border: 1px solid #2a2a2a; border-radius: 22px; background: radial-gradient(circle at 35% 40%, #1d1a24, #050505 70%); color: var(--text);
+  display: none; grid-template-columns: 1.5fr 1fr; overflow: hidden; }
+.plaque-viewer[open] { display: grid; animation: pv-in .35s cubic-bezier(.2, .8, .2, 1); }
+.plaque-viewer:focus { outline: none; }
+.plaque-viewer::backdrop { background: rgba(0, 0, 0, .78); backdrop-filter: blur(6px); }
+@keyframes pv-in { from { opacity: 0; transform: translateY(16px) scale(.98); } }
+.pv-stage { position: relative; min-height: 0; cursor: grab; touch-action: none; }
+.pv-stage:active { cursor: grabbing; }
+.pv-stage canvas, .pv-still { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.pv-still { object-fit: contain; padding: 6%; transition: opacity .5s; }
+.plaque-viewer.is-3d .pv-still { opacity: 0; }
+.pv-hint { position: absolute; bottom: 1.2rem; left: 0; right: 0; text-align: center; font: .75rem var(--sans); opacity: .5; pointer-events: none; }
+.plaque-viewer:not(.is-3d) .pv-hint { display: none; }
+.pv-info { display: flex; flex-direction: column; justify-content: center; gap: .5rem; padding: 3rem 2.5rem; font-family: var(--sans); border-left: 1px solid #1d1d1d; }
+.pv-level { letter-spacing: .14em; text-transform: uppercase; font-size: .75rem; }
+.plaque-viewer.platinum .pv-level { color: var(--platinum); }
+.plaque-viewer.gold .pv-level { color: var(--gold); }
+.pv-info h3 { font: 400 clamp(2.2rem, 4vw, 3.2rem)/1 var(--serif-display); text-transform: uppercase; }
+.pv-artist { opacity: .75; }
+.pv-info dl { display: grid; grid-template-columns: auto 1fr; gap: .45rem 1.2rem; margin: 1.2rem 0 1.6rem; font-size: .9rem; }
+.pv-info dt { opacity: .5; }
+.pv-listen { justify-self: start; align-self: flex-start; padding: .55rem 1.4rem; border: 1px solid #fff9d5; border-radius: 18px; transition: .2s; }
+.pv-listen:hover { background: #fff9d5; color: #000; }
+.pv-nav { display: flex; gap: .6rem; margin-top: 2rem; }
+.pv-nav button, .pv-close { width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 1px solid #333; background: #0b0b0b; color: var(--text);
+  font: 1.1rem var(--sans); cursor: pointer; transition: border-color .2s, color .2s; }
+.pv-nav button:hover, .pv-close:hover { border-color: var(--accent); color: var(--accent); }
+.pv-close { position: absolute; top: 1rem; right: 1rem; }
+
+/* Form */
+.form { display: grid; gap: .8rem; font-family: var(--sans); font-size: .9rem; }
+.form label { display: grid; gap: .3rem; }
+.form input, .form textarea { font: 1.1rem var(--sans); color: #fff9d5; background: #0d0d0d; border: 2px solid #1d1d1d; border-radius: 9px; padding: .6rem .8rem; }
+.form textarea { min-height: 150px; }
+.form input:focus, .form textarea:focus { outline: none; border-color: #ffbd66; }
+.form button { justify-self: start; padding: .6rem 2rem; background: #000; color: var(--text); border: 1px solid #fff9d5; border-radius: 18px; font: 1rem var(--sans); cursor: pointer; transition: .2s; }
+.form button:hover { background: #fff9d5; color: #000; }
+
+/* Footer */
+.footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem; padding: 3rem 7.5%; font-family: var(--sans); }
+.footer-logo { height: 70px; width: auto; }
+.socials { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; min-width: 0; max-width: 100%; }
+.socials a:hover { color: var(--accent); }
+
+/* Film grain: animated noise, blended on top of everything */
+.grain { position: fixed; inset: -50%; pointer-events: none; z-index: 999; opacity: .08; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain .5s steps(4) infinite; }
+@keyframes grain { 25% { transform: translate(-5%, 3%); } 50% { transform: translate(4%, -4%); } 75% { transform: translate(-3%, -2%); } }
+
+/* Mobile */
+@media (max-width: 767px) {
+  .wrapped { grid-template-columns: 1fr; margin-top: 3rem; }
+  .wrapped-track img { width: 84px; height: 84px; }
+  .nav-links a { padding: 10px 8px; font-size: .8rem; }
+  /* the logo docks into the nav here too, and stands in for the Home link */
+  .nav { justify-content: flex-end; padding-right: .25rem; }
+  .nav-brand { left: 1rem; }
+  .nav-brand img { height: 22px; }
+  .nav-links a[href="#home"], .nav-links a[href="#home"] + .nav-divider { display: none; }
+  .hero-logo { width: 92vw; }
+  .intro { bottom: 17%; }
+  .split { grid-template-columns: 1fr; }
+  .photo { min-height: 360px; }
+  .plaque-wall { grid-template-columns: 1fr 1fr; gap: 2.2rem 1.2rem; }
+  .plaque-viewer { grid-template-columns: 1fr; grid-template-rows: 1fr auto; height: 92vh; }
+  .pv-info { padding: 1.4rem 1.5rem 1.8rem; border-left: 0; border-top: 1px solid #1d1d1d; gap: .3rem; }
+  .pv-info dl { margin: .6rem 0 1rem; }
+  .pv-nav { margin-top: 1rem; }
+  .spotify { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .grain, .hotspot i, .scroll-hint i { animation: none; }
+  .plaque-tilt { transform: none !important; }
+  .plaque-viewer[open] { animation: none; }
+}

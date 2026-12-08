@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>thiarajxtt – Official Site | Punjabi Producer, Artist &amp; Mix Engineer</title>
+  <meta name="description" content="Step inside thiarajxtt's studio: the Toronto-based Punjabi producer, artist and mix engineer behind Diljit Dosanjh's Ghost and Gold and Platinum records for Shubh, Jassa Dhillon and Bir.">
+  <meta property="og:title" content="thiarajxtt – Official Site">
+  <meta property="og:description" content="Step inside the studio.">
+  <!-- Link previews need the full address. If the site moves to its own domain, change this to match. -->
+  <meta property="og:image" content="https://harkhowalia-1.github.io/thiarajxtt/og-image.jpg">
+  <meta property="og:url" content="https://harkhowalia-1.github.io/thiarajxtt/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="images/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="images/icon-512.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Instrument+Serif&family=Newsreader:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+
+  <!-- Preloader: hides once the first scene's frames are ready -->
+  <div class="preloader" id="preloader">
+    <img src="images/logo-chrome.jpg?v=2" alt="" class="preloader-logo">
+    <div class="spinner"></div>
+    <p>Entering the studio…</p>
+  </div>
+
+  <nav class="nav">
+    <a href="#home" class="nav-brand"><img src="images/logo-flat.svg" alt="thiarajxtt"></a>
+    <div class="nav-links">
+      <a href="#home">Home</a><span class="nav-divider"></span>
+      <a href="#about">About</a>
+      <a href="#career">Career</a><span class="nav-divider"></span>
+      <a href="#credits">Credits</a><span class="nav-divider"></span>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- The big chrome logo floats over the first scene. Scrolling carries it up into the nav, where the flat logo
+       takes over (scrub.js). Live 3D chrome (logo3d.js): liquid chrome that turns toward the pointer, with star
+       glints. The still underneath (a frame of the same logo) shows when WebGL is missing, when the visitor prefers
+       reduced motion, and while the 3D loads. -->
+  <div class="hero-logo" id="logo3d" role="img" aria-label="thiarajxtt">
+    <img src="images/logo-chrome.jpg?v=2" alt="" aria-hidden="true">
+  </div>
+
+  <div class="scroll-hint" id="scrollHint"><span>Scroll to walk in</span><i></i></div>
+
+  <!-- SCENE 1: a tall section; the canvas inside stays stuck to the screen while scroll advances the frames -->
+  <section id="home" class="scene" data-frames="frames/part1" data-count="100" data-ext="webp" style="--scene-h: 400vh">
+    <div class="stage">
+      <canvas></canvas>
+      <div class="intro">
+        <p class="intro-kicker">Producer · Artist · Mix engineer</p>
+        <p class="intro-line">Step inside the room where the records get made.</p>
+      </div>
+      <!-- Hotspots: console-style channel labels pinned to objects in the FIRST frame. data-at lists "x,y" spots
+           as fractions of the frame image (brand/room-3d/flythrough.py prints them), first choice first; scrub.js
+           follows the image as it is cropped to the screen and skips a spot the big logo covers.
+           About: the console. Career: the Apollo. Credits: the plaque wall. Contact: the wall TV, or the
+           live-room window when the logo covers the TV (wide screens). -->
+      <div class="hotspots">
+        <a href="#about"   class="hotspot" data-at="0.531,0.509"><i></i><span><b>01</b>About</span></a>
+        <a href="#career"  class="hotspot" data-at="0.362,0.574"><i></i><span><b>02</b>Career</span></a>
+        <a href="#credits" class="hotspot" data-at="0.388,0.449"><i></i><span><b>03</b>Credits</span></a>
+        <a href="#contact" class="hotspot" data-at="0.601,0.376 0.615,0.458"><i></i><span><b>04</b>Contact</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="content">
+    <div class="section-label">About</div>
+    <div class="split">
+      <div class="photo" style="background-image:url('images/about.jpg')"></div>
+      <div>
+        <h2>From Harkhowal <em>to Toronto</em></h2>
+        <p>thiarajxtt (Dilmanjot Singh Thiara) is a Toronto-based Punjabi producer, artist and mix engineer, shaping modern melodic Punjabi hip-hop, R&amp;B/soul and pop. He grew up in the village of Harkhowal near Hoshiarpur, Punjab.</p>
+        <p>A chance meeting with Shubh in Brampton led to "We Rollin", a song he co-produced, recorded, mixed and mastered, and the start of a run that changed the sound of the scene.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" data-frames="frames/part2" data-count="100" data-ext="webp" style="--scene-h: 350vh">
+    <div class="stage"><canvas></canvas></div>
+  </section>
+
+  <section id="career" class="content">
+    <div class="section-label">Career</div>
+    <div class="split">
+      <div class="photo" style="background-image:url('images/career.jpg')"></div>
+      <div>
+        <h2>Producer, artist, <em>engineer</em></h2>
+        <p>He produced 19 of the 22 songs on Diljit Dosanjh's <em>Ghost</em> (2023), and 4 tracks on 2026's <em>I'm an Artist Bro</em>. Beyond Diljit, he has produced, mixed or mastered records for Shubh, Jassa Dhillon, Bir, Jerry and Coke Studio Bharat.</p>
+        <p>Signed to Universal Music Canada as an artist, he released the <em>If the Sun Had a Dark Side</em> EP and the 2025 breakout "Jogi" with Bir. In his work, producer, artist and mix engineer aren't separate roles; they're one creative vision.</p>
+        <a class="card spotify" href="https://music.apple.com/us/playlist/thiarajxtt-the-producers/pl.f6d47aae01db4924a7050c0ea3f25e72" target="_blank" rel="noopener">
+          <img src="images/playlist-cover.jpg" alt="">
+          <div><small>Apple Music Playlist</small><strong>thiarajxtt: The Producers</strong><small>Apple Music Punjabi</small></div>
+        </a>
+      </div>
+    </div>
+    <div class="wrapped" aria-labelledby="wrapped-title">
+      <h3 id="wrapped-title">2026 on Spotify</h3>
+      <dl class="wrapped-stats">
+        <div><dt>Streams</dt><dd>156M</dd></div>
+        <div><dt>Listeners</dt><dd>29.7M</dd></div>
+        <div><dt>Hours listened</dt><dd>6.5M</dd></div>
+        <div><dt>Countries</dt><dd>183</dd></div>
+      </dl>
+      <a class="wrapped-track" href="https://open.spotify.com/artist/54BjV0qctcWp8xOip7uaJD" target="_blank" rel="noopener">
+        <img src="images/jogi-cover.jpg" width="480" height="480" alt="Jogi cover art: Bir and thiarajxtt under palm trees" loading="lazy" decoding="async">
+        <div>
+          <strong>"Jogi" with Bir</strong>
+          <p><span>#11</span> Top Punjabi Tracks of 2026</p>
+          <p><span>#19</span> Best of Punjabi 101 in 2026</p>
+        </div>
+      </a>
+      <small class="wrapped-source">Source: Spotify Wrapped 2026</small>
+    </div>
+  </section>
+
+  <section class="scene" data-frames="frames/part3" data-count="80" data-ext="webp" style="--scene-h: 250vh">
+    <div class="stage"><canvas></canvas></div>
+  </section>
+
+  <section id="credits" class="content credits">
+    <div class="section-label">Credits</div>
+    <h2>Certified <em>Gold &amp; Platinum</em></h2>
+    <p class="credits-intro">Three Gold and three Platinum records certified by Music Canada, across his production, mixing and mastering work. Select a plaque to see it up close.</p>
+    <ul class="plaque-wall">
+      <li><a class="plaque-card platinum" href="https://music.apple.com/ca/album/no-love/1635085634?i=1635085707" target="_blank" rel="noopener" data-plaque="no-love">
+        <span class="plaque-tilt"><img src="images/plaques/no-love.webp" width="693" height="900" alt="Platinum plaque for No Love" loading="lazy" decoding="async"><span class="plaque-glare"></span></span>
+        <span class="plaque-meta"><small>Platinum</small><strong>No Love</strong><small>Shubh</small></span>
+      </a></li>
+      <li><a class="plaque-card platinum" href="https://music.apple.com/ca/album/elevated/1635084824?i=1635085036" target="_blank" rel="noopener" data-plaque="elevated">
+        <span class="plaque-tilt"><img src="images/plaques/elevated.webp" width="693" height="900" alt="Platinum plaque for Elevated" loading="lazy" decoding="async"><span class="plaque-glare"></span></span>
+        <span class="plaque-meta"><small>Platinum</small><strong>Elevated</strong><small>Shubh</small></span>
+      </a></li>
+      <li><a class="plaque-card platinum" href="https://music.apple.com/ca/album/we-rollin/1635085630?i=1635085697" target="_blank" rel="noopener" data-plaque="we-rollin">
+        <span class="plaque-tilt"><img src="images/plaques/we-rollin.webp" width="693" height="900" alt="Platinum plaque for We Rollin" loading="lazy" decoding="async"><span class="plaque-glare"></span></span>
+        <span class="plaque-meta"><small>Platinum</small><strong>We Rollin</strong><small>Shubh</small></span>
+      </a></li>
+      <li><a class="plaque-card gold" href="https://music.apple.com/us/song/kinni-kinni/1706452938" target="_blank" rel="noopener" data-plaque="kinni-kinni">
+        <span class="plaque-tilt"><img src="images/plaques/kinni-kinni.webp" width="681" height="900" alt="Gold plaque for Kinni Kinni" loading="lazy" decoding="async"><span class="plaque-glare"></span></span>
+        <span class="plaque-meta"><small>Gold</small><strong>Kinni Kinni</strong><small>Diljit Dosanjh</small></span>
+      </a></li>
+      <li><a class="plaque-card gold" href="https://music.apple.com/us/song/spain/1662490787" target="_blank" rel="noopener" data-plaque="spain">
+        <span class="plaque-tilt"><img src="images/plaques/spain.webp" width="693" height="900" alt="Gold plaque for Spain" loading="lazy" decoding="async"><span class="plaque-glare"></span></span>
+        <span class="plaque-meta"><small>Gold</small><strong>Spain</strong><small>Jassa Dhillon</small></span>
+      </a></li>
+      <li><a class="plaque-card gold" href="https://music.apple.com/ca/album/afterhours/6790412157" target="_blank" rel="noopener" data-plaque="afterhours">
+        <span class="plaque-tilt"><img src="images/plaques/afterhours.webp" width="683" height="900" alt="Gold plaque for Afterhours" loading="lazy" decoding="async"><span class="plaque-glare"></span></span>
+        <span class="plaque-meta"><small>Gold</small><strong>Afterhours</strong><small>Bir</small></span>
+      </a></li>
+    </ul>
+
+    <dialog class="plaque-viewer" aria-labelledby="pv-title">
+      <div class="pv-stage"><img class="pv-still" alt=""><span class="pv-hint">Drag to turn</span></div>
+      <div class="pv-info">
+        <small class="pv-level"></small>
+        <h3 id="pv-title"></h3>
+        <p class="pv-artist"></p>
+        <dl>
+          <dt>Role</dt><dd class="pv-role"></dd>
+          <dt>Certified</dt><dd class="pv-date"></dd>
+          <dt>Units</dt><dd class="pv-units"></dd>
+        </dl>
+        <a class="pv-listen" target="_blank" rel="noopener">Listen on Apple Music</a>
+        <div class="pv-nav">
+          <button type="button" class="pv-prev" aria-label="Previous plaque">&larr;</button>
+          <button type="button" class="pv-next" aria-label="Next plaque">&rarr;</button>
+        </div>
+      </div>
+      <button type="button" class="pv-close" aria-label="Close">&times;</button>
+    </dialog>
+  </section>
+
+  <section class="scene" data-frames="frames/part4" data-count="120" data-ext="webp" style="--scene-h: 400vh">
+    <div class="stage"><canvas></canvas></div>
+  </section>
+
+  <section id="contact" class="content">
+    <div class="split">
+      <h2>Want to work with thiarajxtt? <em>Get in touch.</em></h2>
+      <!-- Swap the action for Formspree / Web3Forms / Netlify Forms -->
+      <form class="form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <label>Name*<input name="name" required></label>
+        <label>Email*<input name="email" type="email" required></label>
+        <label>Phone<input name="phone" type="tel"></label>
+        <label>Message*<textarea name="message" required></textarea></label>
+        <button type="submit">Send</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <img class="footer-logo" src="images/logo-flat.svg" alt="thiarajxtt">
+    <div class="socials">
+      <a href="https://www.instagram.com/thiarajxtt/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.youtube.com/@thiarajxtt" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.tiktok.com/@thiarajxtt" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://open.spotify.com/artist/54BjV0qctcWp8xOip7uaJD" target="_blank" rel="noopener">Spotify</a>
+      <a href="https://music.apple.com/ca/artist/thiarajxtt/1577096268" target="_blank" rel="noopener">Apple Music</a>
+    </div>
+    <small>© <span id="year"></span> thiarajxtt. All rights reserved.</small>
+  </footer>
+
+  <div class="grain" aria-hidden="true"></div>
+  <script src="scrub.js?v=3"></script>
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+                   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
+  </script>
+  <script type="module" src="logo3d.js?v=5"></script>
+  <script type="module" src="plaques.js"></script>
+</body>
+</html>
